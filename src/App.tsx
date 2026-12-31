@@ -1,83 +1,79 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import { useState } from 'react';
-import { AboutSection } from './components/AboutSection';
-import { ContactSection } from './components/ContactSection';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { ProcessSection } from './components/ProcessSection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { ResumeModal } from './components/ResumeModal';
-import { ServicesSection } from './components/ServicesSection';
-import { TrustSection } from './components/TrustSection';
-import { PROFILE } from './data/portfolioData';
+import { AdminDashboardView } from './components/AdminDashboardView';
+import { ClinicHeader } from './components/ClinicHeader';
+import { CustomerBookingView } from './components/CustomerBookingView';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { ServicesAvailabilityView } from './components/ServicesAvailabilityView';
+import { ClinicProvider } from './context/ClinicContext';
+import { ActiveView } from './types/clinic';
 
 export default function App() {
-  const [resumeOpen, setResumeOpen] = useState(false);
-  const [prefilledProjectType, setPrefilledProjectType] = useState('');
+  const [activeView, setActiveView] = useState<ActiveView>('booking');
+  const [focusTrigger, setFocusTrigger] = useState(0);
 
-  const jumpToContactWith = (topic: string) => {
-    setPrefilledProjectType(topic);
-    const contactEl = document.getElementById('contact');
-    contactEl?.scrollIntoView({ behavior: 'smooth' });
+  const handleNavigate = (view: ActiveView) => {
+    setActiveView(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNewBooking = () => {
+    setActiveView('booking');
+    setFocusTrigger((prev) => prev + 1);
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFBFD] text-[#0F172A]">
-      <Header />
+    <ClinicProvider>
+      <div id="top" className="flex min-h-screen flex-col bg-[#F7F8FC] text-[#0F172A]">
+        <ClinicHeader
+          activeView={activeView}
+          onNavigate={handleNavigate}
+          onNewBooking={handleNewBooking}
+        />
+        <OfflineIndicator />
 
-      <main>
-        <Hero onOpenResume={() => setResumeOpen(true)} />
-        <ProjectsSection onInquireSimilar={jumpToContactWith} />
-        <ServicesSection onSelectService={jumpToContactWith} />
-        <AboutSection onOpenResume={() => setResumeOpen(true)} />
-        <TrustSection />
-        <ProcessSection />
-        <ContactSection prefilledProjectType={prefilledProjectType} />
-      </main>
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+          {activeView === 'booking' && (
+            <CustomerBookingView onNavigate={handleNavigate} focusTrigger={focusTrigger} />
+          )}
+          {activeView === 'dashboard' && <AdminDashboardView />}
+          {activeView === 'services' && <ServicesAvailabilityView />}
+        </main>
 
-      <footer className="border-t border-[#E2E8F0] bg-[#0F172A] text-slate-300">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 py-8 text-sm sm:flex-row sm:items-center lg:px-8">
-          <p className="text-white">
-            &copy; {new Date().getFullYear()} {PROFILE.name}
-            <span className="text-slate-400"> · {PROFILE.title}</span>
-          </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="transition-colors hover:text-white"
-            >
-              {PROFILE.email}
-            </a>
-            <a
-              href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-              className="font-mono tabular-nums transition-colors hover:text-white"
-            >
-              {PROFILE.phone}
-            </a>
-            <a
-              href={PROFILE.linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="transition-colors hover:text-white"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={PROFILE.resumeUrl}
-              download={PROFILE.resumeFileName}
-              className="transition-colors hover:text-white"
-            >
-              Download CV
-            </a>
+        <footer className="border-t border-[#E3E6F0] bg-white pb-[env(safe-area-inset-bottom)]">
+          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-5 text-xs text-[#64748B] sm:flex-row sm:items-center sm:px-6 lg:px-8">
+            <p>
+              <span className="font-semibold text-[#0F172A]">SlotSync</span>
+              <span aria-hidden="true"> · </span>
+              <span>Outpatient Consultation, Dental &amp; Diagnostics</span>
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => handleNavigate('booking')}
+                className="transition-colors hover:text-[#0F172A]"
+              >
+                Book Visit
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('dashboard')}
+                className="transition-colors hover:text-[#0F172A]"
+              >
+                Schedule
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('services')}
+                className="transition-colors hover:text-[#0F172A]"
+              >
+                Services
+              </button>
+              <PWAInstallButton />
+            </div>
           </div>
-        </div>
-      </footer>
-
-      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
-    </div>
+        </footer>
+      </div>
+    </ClinicProvider>
   );
 }
