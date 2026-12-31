@@ -215,12 +215,12 @@ export function ProjectsSection({ onInquireSimilar }: ProjectsSectionProps) {
       <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#2563EB]">Best 3 Projects</p>
+            <p className="text-sm font-semibold text-[#2563EB]">Best Projects</p>
             <h2 className="mt-2 font-display text-[clamp(1.85rem,3vw,2.6rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#0F172A] text-balance">
               Featured web &amp; mobile builds
             </h2>
             <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-[#475569]">
-              Three featured cross-platform builds across web, Android, and iOS — including
+              Featured cross-platform builds across web, Android, and iOS — including
               Shatranj. Add or edit projects anytime right here.
             </p>
           </div>

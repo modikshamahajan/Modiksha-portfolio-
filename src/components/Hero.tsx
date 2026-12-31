@@ -44,7 +44,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                 href="#projects"
                 className="inline-flex min-h-[46px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-5 py-2.5 text-sm font-semibold text-[#0F172A] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#2563EB] hover:text-[#2563EB]"
               >
-                Best 3 Projects
+                Best Projects
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
